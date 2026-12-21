@@ -56,8 +56,7 @@
     /* Glass "bubble" buttons */
     --button-alpha: 0.28;
     --button-glass-hover: 0 0% 5% / 0.14;
-    --button-glass-border: 0 0% 100% / 0.7;
-    --button-glass-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.8), 0 4px 16px -6px hsl(0 0% 5% / 0.25);
+    --button-glass-shadow: 0 4px 16px -6px hsl(0 0% 5% / 0.25);
 
     /* Bright surface and colorful glows (Courses page) */
     --surface: 0 0% 100%;
@@ -127,8 +126,7 @@
     --button-hover: 60 3% 9%;
     --button-alpha: 0.3;
     --button-glass-hover: 0 0% 0% / 0.5;
-    --button-glass-border: 0 0% 100% / 0.16;
-    --button-glass-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.12), 0 4px 16px -6px hsl(0 0% 0% / 0.6);
+    --button-glass-shadow: 0 4px 16px -6px hsl(0 0% 0% / 0.6);
 
     --surface: 60 3% 11%;
     --glow-strength: 0.32;
@@ -219,12 +217,11 @@
 
   /* Rectangular button: darker when hovered */
   .rect-button {
-    @apply inline-flex items-center justify-center gap-2 h-10 px-3 border text-xs whitespace-nowrap transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 h-10 px-3 text-xs whitespace-nowrap transition-colors duration-200;
     font-family: 'DM Mono', 'SF Mono', monospace;
     border-radius: var(--button-radius);
     color: hsl(var(--foreground));
     background: hsl(var(--button) / var(--button-alpha));
-    border-color: hsl(var(--button-glass-border));
     box-shadow: var(--button-glass-shadow);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
     backdrop-filter: blur(14px) saturate(160%);
@@ -291,4 +288,36 @@
       radial-gradient(90% 90% at 85% 100%, hsl(var(--c2)), transparent 65%),
       radial-gradient(70% 80% at 10% 95%, hsl(var(--c3)), transparent 60%);
   }
+}
+
+/* Magic lamp page transition (src/lib/genie.ts) */
+html.genie-active {
+  scroll-behavior: auto;
+}
+
+/* The real page waits out of sight while its copy is animated; the top bar stays. */
+html.genie-active nav[data-genie-nav] ~ * {
+  visibility: hidden;
+}
+
+.genie-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.genie-overlay * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.genie-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  will-change: transform;
 }

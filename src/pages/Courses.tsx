@@ -1,13 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Braces, BrainCircuit, Terminal } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { COURSES_CLOSE_EVENT, coursesButtonOrigin } from "@/lib/coursesTransition";
+import { GENIE_END_EVENT, genieActive } from "@/lib/genie";
 import machineLearningImage from "@/assets/course-machine-learning.jpg.asset.json";
-import deepLearningImage from "@/assets/course-deep-learning.jpg.asset.json";
+import deepLearningImage from "@/assets/course-deep-learning-diagram.jpg.asset.json";
 import latexImage from "@/assets/course-latex.jpg.asset.json";
 import bashImage from "@/assets/course-bash.jpg.asset.json";
 import softwareEngineeringImage from "@/assets/course-software-engineering.jpg.asset.json";
@@ -57,6 +56,8 @@ interface Course {
   href: string;
   linkLabel: string;
   image: string;
+  /** Show the whole picture on white instead of filling the frame (for diagrams). */
+  wholeImage?: boolean;
   imageAlt: string;
   /** Symbol shown over the picture. */
   mark: ReactNode;
@@ -84,7 +85,8 @@ const courses: Course[] = [
     href: "https://github.com",
     linkLabel: "Open repository",
     image: deepLearningImage.url,
-    imageAlt: "Layered neural network made of glass spheres and glowing threads",
+    imageAlt: "Diagram of a deep neural network with five hidden layers",
+    wholeImage: true,
     mark: <NeuralNetworkIcon className="w-7 h-7" />,
     colors: ["--glow-violet", "--glow-pink", "--glow-blue"],
   },
@@ -123,28 +125,16 @@ const courses: Course[] = [
   },
 ];
 
-const OPEN_SECONDS = 0.6;
-const CLOSE_SECONDS = 0.5;
-
 const Courses = () => {
-  const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
   const scroller = useRef<HTMLDivElement>(null);
-  // Where the page grows from and shrinks into: the Courses button.
-  const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null);
-  const [closing, setClosing] = useState(false);
-
-  useLayoutEffect(() => {
-    setOrigin(coursesButtonOrigin());
-  }, []);
+  // The cards wait face down until the page has finished pouring out of its button.
+  const [shown, setShown] = useState(() => !genieActive());
 
   useEffect(() => {
-    const close = () => {
-      setOrigin(coursesButtonOrigin());
-      setClosing(true);
-    };
-    window.addEventListener(COURSES_CLOSE_EVENT, close);
-    return () => window.removeEventListener(COURSES_CLOSE_EVENT, close);
+    const show = () => setShown(true);
+    window.addEventListener(GENIE_END_EVENT, show);
+    return () => window.removeEventListener(GENIE_END_EVENT, show);
   }, []);
 
   const scrollBy = (direction: 1 | -1) => {
@@ -153,29 +143,11 @@ const Courses = () => {
     el.scrollBy({ left: direction * Math.max(320, el.clientWidth * 0.8), behavior: "smooth" });
   };
 
-  const shown = origin !== null && !closing;
-  const hidden = reduceMotion ? { opacity: 0, scale: 1 } : { opacity: 0, scale: 0 };
-
   return (
     <div className="min-h-screen bg-background overflow-x-clip">
       <Navigation />
 
-      <motion.div
-        data-testid="courses-page"
-        data-state={shown ? "open" : "closed"}
-        className="min-h-screen courses-backdrop"
-        style={{ transformOrigin: origin ? `${origin.x}px ${origin.y}px` : "100% 0%" }}
-        initial={hidden}
-        animate={shown ? { opacity: 1, scale: 1 } : hidden}
-        transition={
-          closing
-            ? { duration: CLOSE_SECONDS, ease: [0.7, 0, 0.84, 0], opacity: { duration: CLOSE_SECONDS, ease: "easeIn" } }
-            : { duration: OPEN_SECONDS, ease: [0.16, 1, 0.3, 1] }
-        }
-        onAnimationComplete={() => {
-          if (closing) navigate("/");
-        }}
-      >
+      <div data-testid="courses-page" data-state={shown ? "open" : "closed"} className="min-h-screen courses-backdrop">
         <main className="min-h-screen pt-40 pb-16">
           <div className="max-w-6xl mx-auto px-8">
             <h1 className="heading-display text-5xl md:text-7xl text-foreground mb-6 leading-[0.95]">Courses</h1>
@@ -217,7 +189,7 @@ const Courses = () => {
                   // Each card starts face down and flips over, one after the other from left to right.
                   initial={reduceMotion ? { opacity: 0 } : { rotateY: -180 }}
                   animate={shown ? (reduceMotion ? { opacity: 1 } : { rotateY: 0 }) : undefined}
-                  transition={{ duration: 0.8, delay: OPEN_SECONDS * 0.7 + index * 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.8, delay: 0.1 + index * 0.18, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
                 >
                   <div className="course-face">
@@ -225,7 +197,7 @@ const Courses = () => {
                       <img
                         src={course.image}
                         alt={course.imageAlt}
-                        className="absolute inset-0 w-full h-full object-cover"
+                        className={`absolute inset-0 w-full h-full ${course.wholeImage ? "object-contain bg-white p-2" : "object-cover"}`}
                       />
                       <span className="absolute left-5 bottom-5 inline-flex items-center justify-center min-w-[3rem] h-12 px-3 bg-surface/85 backdrop-blur text-foreground">
                         {course.mark}
@@ -249,7 +221,7 @@ const Courses = () => {
         </main>
 
         <Footer />
-      </motion.div>
+      </div>
     </div>
   );
 };
