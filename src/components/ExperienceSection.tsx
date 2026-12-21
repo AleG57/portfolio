@@ -36,15 +36,6 @@ const experiences: ExperienceItem[] = [
   },
 ];
 
-const personalProjects: ExperienceItem[] = [
-  {
-    company: "Explorations + Motion",
-    dateRange: "",
-    role: "Personal Project",
-    link: "/explorations",
-  },
-];
-
 const ExperienceCard = ({ item, index }: { item: ExperienceItem; index: number }) => {
   const content = (
     <motion.div
@@ -93,19 +84,6 @@ const ExperienceSection = () => {
       <SectionHeader>Work</SectionHeader>
       <div className="flex flex-col">
         {experiences.map((item, index) => (
-          <ExperienceCard key={item.company} item={item} index={index} />
-        ))}
-      </div>
-    </section>
-  );
-};
-
-export const PersonalProjectsSection = () => {
-  return (
-    <section id="projects" className="max-w-3xl mx-auto px-8 py-24 scroll-mt-20">
-      <SectionHeader>Personal Projects</SectionHeader>
-      <div className="flex flex-col">
-        {personalProjects.map((item, index) => (
           <ExperienceCard key={item.company} item={item} index={index} />
         ))}
       </div>

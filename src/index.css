@@ -66,6 +66,12 @@
     --glow-yellow: 44 100% 62%;
     --glow-violet: 262 85% 68%;
     --glow-teal: 172 75% 45%;
+    /* Projects page glows */
+    --glow-magenta: 300 90% 62%;
+    --glow-red: 14 100% 55%;
+    --glow-indigo: 245 95% 58%;
+    --glow-aqua: 172 70% 68%;
+    --glow-peach: 30 100% 68%;
     --glow-strength: 0.55;
     --shadow-card: 0 12px 32px -16px hsl(0 0% 5% / 0.25);
     --shadow-card-hover: 0 24px 48px -20px hsl(0 0% 5% / 0.35);
@@ -247,6 +253,18 @@
       radial-gradient(50% 380px at 62% 8%, hsl(var(--glow-orange) / var(--glow-strength)), transparent 70%),
       radial-gradient(45% 360px at 95% 0%, hsl(var(--glow-pink) / var(--glow-strength)), transparent 70%),
       radial-gradient(40% 300px at 40% 30%, hsl(var(--glow-yellow) / calc(var(--glow-strength) * 0.6)), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  /* Projects page: same idea in magenta, red-orange, aqua, indigo and peach */
+  .projects-backdrop {
+    background-color: hsl(var(--surface));
+    background-image:
+      radial-gradient(55% 420px at 12% 0%, hsl(var(--glow-magenta) / var(--glow-strength)), transparent 70%),
+      radial-gradient(50% 380px at 52% 10%, hsl(var(--glow-red) / var(--glow-strength)), transparent 70%),
+      radial-gradient(45% 360px at 94% 0%, hsl(var(--glow-aqua) / var(--glow-strength)), transparent 70%),
+      radial-gradient(30% 320px at 0% 36%, hsl(var(--glow-indigo) / calc(var(--glow-strength) * 0.6)), transparent 70%),
+      radial-gradient(45% 300px at 62% 34%, hsl(var(--glow-peach) / calc(var(--glow-strength) * 0.8)), transparent 70%);
     background-repeat: no-repeat;
   }
 
