@@ -1,40 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { GENIE_END_EVENT, genieActive } from "@/lib/genie";
+import type { Entry } from "@/data/types";
 
-/** The word LaTeX, set the way the logo is. */
-export const LatexMark = () => (
-  <span className="font-serif text-lg leading-none tracking-tight" aria-label="LaTeX">
-    <span aria-hidden="true">
-      L
-      <span className="inline-block text-[0.72em] -ml-[0.2em] -mr-[0.04em] -translate-y-[0.28em] uppercase">a</span>
-      T
-      <span className="inline-block -ml-[0.06em] -mr-[0.03em] translate-y-[0.18em]">E</span>
-      X
-    </span>
-  </span>
-);
+const MotionLink = motion.create(Link);
 
-export interface GalleryCard {
-  title: string;
-  tag: string;
-  description: string;
-  /** GitHub repo or dedicated page. */
-  href: string;
-  linkLabel: string;
-  image: string;
-  /** Show the whole picture on white instead of filling the frame (for diagrams). */
-  wholeImage?: boolean;
-  imageAlt: string;
-  /** Symbol shown over the picture. */
-  mark: ReactNode;
-  /** Three glow tokens from index.css used for the back of the card. */
-  colors: [string, string, string];
-}
 
 interface CardGalleryProps {
   title: string;
@@ -42,11 +17,15 @@ interface CardGalleryProps {
   /** Class from index.css that paints the colorful page background. */
   backdrop: string;
   testId: string;
-  cards: GalleryCard[];
+  /** Start of the address of each presentation page, e.g. "/courses". */
+  basePath: string;
+  /** Text of the link at the bottom of each card. */
+  linkLabel: string;
+  cards: Entry[];
 }
 
 /** A page with a heading and a sideways-scrolling row of cards that flip in one by one. */
-const CardGallery = ({ title, intro, backdrop, testId, cards }: CardGalleryProps) => {
+const CardGallery = ({ title, intro, backdrop, testId, basePath, linkLabel, cards }: CardGalleryProps) => {
   const reduceMotion = useReducedMotion();
   const scroller = useRef<HTMLDivElement>(null);
   // The cards wait face down until the page has finished pouring out of its button.
@@ -101,12 +80,10 @@ const CardGallery = ({ title, intro, backdrop, testId, cards }: CardGalleryProps
               } as CSSProperties;
 
               return (
-                <motion.a
-                  key={card.title}
+                <MotionLink
+                  key={card.slug}
                   role="listitem"
-                  href={card.href}
-                  target="_blank"
-                  rel="noreferrer"
+                  to={`${basePath}/${card.slug}`}
                   className="course-card group w-[280px] sm:w-[340px]"
                   style={{ transformPerspective: 1200 }}
                   // Each card starts face down and flips over, one after the other from left to right.
@@ -131,13 +108,13 @@ const CardGallery = ({ title, intro, backdrop, testId, cards }: CardGalleryProps
                       <h2 className="heading-display text-2xl text-foreground mb-3">{card.title}</h2>
                       <p className="text-sm leading-relaxed text-muted-foreground mb-8">{card.description}</p>
                       <span className="mt-auto inline-flex items-center gap-1 text-mono text-xs text-foreground">
-                        {card.linkLabel}
-                        <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        {linkLabel}
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </span>
                     </div>
                   </div>
                   <div className="course-back course-cover" style={back} aria-hidden="true" />
-                </motion.a>
+                </MotionLink>
               );
             })}
           </div>

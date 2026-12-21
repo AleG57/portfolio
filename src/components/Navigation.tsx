@@ -17,7 +17,7 @@ const Navigation = () => {
     event.preventDefault();
 
     // Leaving Courses or Projects through the home button: the page goes back into that page's button.
-    const ownKey = pathname === "/courses" ? "courses" : pathname === "/projects" ? "projects" : null;
+    const ownKey = pathname.startsWith("/courses") ? "courses" : pathname.startsWith("/projects") ? "projects" : null;
     const ownButton =
       key === "home" && ownKey
         ? Array.from(document.querySelectorAll(`[data-genie-key='${ownKey}']`)).find((el) => el.getClientRects().length > 0)

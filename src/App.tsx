@@ -11,6 +11,7 @@ import Notion from "./pages/Notion";
 import Explorations from "./pages/Explorations";
 import Courses from "./pages/Courses";
 import Projects from "./pages/Projects";
+import EntryPage from "./pages/EntryPage";
 import Contact from "./pages/Contact";
 import ScrollToHash from "./components/ScrollToHash";
 import { ThemeProvider } from "next-themes";
@@ -35,6 +36,8 @@ const App = () => (
           <Route path="/explorations" element={<Explorations />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/courses/:slug" element={<EntryPage kind="course" />} />
+          <Route path="/projects/:slug" element={<EntryPage kind="project" />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
