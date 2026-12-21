@@ -7,7 +7,7 @@ import figmaShowcase1 from "@/assets/figma-showcase-1.jpg";
 const Figma = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navigation currentPage="Figma" currentIndex="04" />
+      <Navigation />
       
       <main className="min-h-screen pt-40 pb-16 px-8">
         <div className="max-w-2xl mx-auto text-center">

@@ -56,12 +56,12 @@ const ExperienceCard = ({ item, index }: { item: ExperienceItem; index: number }
     >
       <div className="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-8">
         <div className="flex items-baseline gap-4">
-          <span className="text-mono text-xs text-foreground/40">0{index + 1}</span>
+          <span className="text-mono text-xs text-foreground/50">0{index + 1}</span>
           <span className="heading-display text-xl md:text-2xl text-foreground">{item.company}</span>
         </div>
         <div className="flex items-center gap-6 text-mono text-sm">
-          <span className="text-foreground/50">{item.dateRange}</span>
-          <span className="text-foreground/70">{item.role}</span>
+          <span className="text-foreground/60">{item.dateRange}</span>
+          <span className="text-foreground/80">{item.role}</span>
         </div>
       </div>
       <ArrowUpRight className="w-5 h-5 text-foreground/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
@@ -75,36 +75,38 @@ const ExperienceCard = ({ item, index }: { item: ExperienceItem; index: number }
   return content;
 };
 
+const SectionHeader = ({ children }: { children: string }) => (
+  <motion.h3
+    className="section-header mb-16"
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5 }}
+  >
+    {children}
+  </motion.h3>
+);
+
 const ExperienceSection = () => {
   return (
-    <section id="work" className="max-w-3xl mx-auto px-8 py-24">
-      <motion.h3 
-        className="section-header mb-16"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        Experience
-      </motion.h3>
+    <section id="work" className="max-w-3xl mx-auto px-8 py-24 scroll-mt-20">
+      <SectionHeader>Work</SectionHeader>
       <div className="flex flex-col">
         {experiences.map((item, index) => (
           <ExperienceCard key={item.company} item={item} index={index} />
         ))}
       </div>
-      
-      <motion.h3 
-        className="section-header mb-16 mt-24"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        Personal Projects
-      </motion.h3>
+    </section>
+  );
+};
+
+export const PersonalProjectsSection = () => {
+  return (
+    <section id="projects" className="max-w-3xl mx-auto px-8 py-24 scroll-mt-20">
+      <SectionHeader>Personal Projects</SectionHeader>
       <div className="flex flex-col">
         {personalProjects.map((item, index) => (
-          <ExperienceCard key={item.company} item={item} index={index + experiences.length} />
+          <ExperienceCard key={item.company} item={item} index={index} />
         ))}
       </div>
     </section>

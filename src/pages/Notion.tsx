@@ -7,7 +7,7 @@ import notionShowcase1 from "@/assets/notion-showcase-1.jpg";
 const Notion = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navigation currentPage="Notion" currentIndex="05" />
+      <Navigation />
       
       <main className="min-h-screen pt-40 pb-16 px-8">
         <div className="max-w-2xl mx-auto text-center">

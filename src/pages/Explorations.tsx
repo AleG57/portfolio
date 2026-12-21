@@ -6,7 +6,7 @@ import explorationsShowcase1 from "@/assets/explorations-showcase-1.jpg";
 const Explorations = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navigation currentPage="Explorations" currentIndex="06" />
+      <Navigation />
       
       <main className="min-h-screen pt-40 pb-16 px-8">
         <div className="max-w-2xl mx-auto text-center">

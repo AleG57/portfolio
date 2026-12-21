@@ -24,7 +24,7 @@ const caseStudyImages = [
 const Verve = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navigation currentPage="Verve" currentIndex="02" />
+      <Navigation />
       
       <main className="min-h-screen pt-40 pb-16 px-8">
         <div className="max-w-2xl mx-auto text-center">

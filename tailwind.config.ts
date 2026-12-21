@@ -58,6 +58,7 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
         // Portfolio custom colors
+        brand: "hsl(var(--brand))",
         link: {
           DEFAULT: "hsl(var(--link))",
           hover: "hsl(var(--link-hover))",

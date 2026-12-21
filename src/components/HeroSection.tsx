@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import heroForest from "@/assets/hero-forest.jpg";
+import heroMountain from "@/assets/hero-mountain.webp.asset.json";
 
 const HeroSection = () => {
   const containerVariants = {
@@ -26,7 +26,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="min-h-screen flex flex-col justify-center items-center px-8 pt-32 pb-16">
+    <section className="min-h-screen flex flex-col justify-center items-center px-8 pt-40 pb-16">
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -54,10 +54,10 @@ const HeroSection = () => {
           className="w-full max-w-4xl mx-auto"
           variants={itemVariants}
         >
-          <div className="aspect-[4/3] overflow-hidden">
+          <div className="aspect-[2/1] overflow-hidden">
             <img 
-              src={heroForest} 
-              alt="Atmospheric forest landscape"
+              src={heroMountain.url}
+              alt="Mountain peak reflected in an alpine lake at sunrise"
               className="w-full h-full object-cover"
             />
           </div>
