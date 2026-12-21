@@ -59,6 +59,7 @@ export default {
         },
         // Portfolio custom colors
         brand: "hsl(var(--brand))",
+        surface: "hsl(var(--surface))",
         link: {
           DEFAULT: "hsl(var(--link))",
           hover: "hsl(var(--link-hover))",

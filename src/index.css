@@ -50,8 +50,21 @@
     --link-hover: 15 63% 42%;
 
     /* Rectangular buttons: darker on hover */
-    --button: 48 18% 92%;
-    --button-hover: 48 12% 80%;
+    --button: 0 0% 100%;
+    --button-hover: 48 12% 84%;
+    --button-radius: 0.625rem;
+
+    /* Bright surface and colorful glows (Courses page) */
+    --surface: 0 0% 100%;
+    --glow-blue: 205 95% 52%;
+    --glow-orange: 26 100% 58%;
+    --glow-pink: 332 95% 72%;
+    --glow-yellow: 44 100% 62%;
+    --glow-violet: 262 85% 68%;
+    --glow-teal: 172 75% 45%;
+    --glow-strength: 0.55;
+    --shadow-card: 0 12px 32px -16px hsl(0 0% 5% / 0.25);
+    --shadow-card-hover: 0 24px 48px -20px hsl(0 0% 5% / 0.35);
 
     --hover-subtle: 0 0% 5% / 0.04;
     --hover-strong: 0 0% 5% / 0.08;
@@ -107,6 +120,11 @@
 
     --button: 60 3% 25%;
     --button-hover: 60 3% 9%;
+
+    --surface: 60 3% 11%;
+    --glow-strength: 0.32;
+    --shadow-card: 0 12px 32px -16px hsl(0 0% 0% / 0.6);
+    --shadow-card-hover: 0 24px 48px -20px hsl(0 0% 0% / 0.8);
 
     --hover-subtle: 48 33% 97% / 0.04;
     --hover-strong: 48 33% 97% / 0.08;
@@ -194,10 +212,12 @@
   .rect-button {
     @apply inline-flex items-center justify-center gap-2 h-10 px-3 border text-xs whitespace-nowrap transition-colors duration-200;
     font-family: 'DM Mono', 'SF Mono', monospace;
-    border-radius: var(--radius);
+    border-radius: var(--button-radius);
     color: hsl(var(--foreground));
-    background: hsl(var(--button));
-    border-color: hsl(var(--border));
+    background: hsl(var(--button) / 0.7);
+    border-color: hsl(var(--foreground) / 0.1);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 
   .rect-button:hover {
@@ -210,5 +230,42 @@
 
   .rect-button:disabled {
     @apply opacity-60 cursor-not-allowed;
+  }
+
+  /* Courses page: bright surface with soft colorful glows at the top */
+  .courses-backdrop {
+    background-color: hsl(var(--surface));
+    background-image:
+      radial-gradient(60% 420px at 18% 0%, hsl(var(--glow-blue) / var(--glow-strength)), transparent 70%),
+      radial-gradient(50% 380px at 62% 8%, hsl(var(--glow-orange) / var(--glow-strength)), transparent 70%),
+      radial-gradient(45% 360px at 95% 0%, hsl(var(--glow-pink) / var(--glow-strength)), transparent 70%),
+      radial-gradient(40% 300px at 40% 30%, hsl(var(--glow-yellow) / calc(var(--glow-strength) * 0.6)), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  /* Course card */
+  .course-card {
+    @apply flex flex-col shrink-0 snap-start overflow-hidden border transition-all duration-300;
+    border-radius: 1rem;
+    background: hsl(var(--surface));
+    border-color: hsl(var(--foreground) / 0.1);
+    box-shadow: var(--shadow-card);
+  }
+
+  .course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .course-card:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Colorful cover: set --c1, --c2 and --c3 to glow tokens */
+  .course-cover {
+    background-color: hsl(var(--c1));
+    background-image:
+      radial-gradient(90% 90% at 85% 100%, hsl(var(--c2)), transparent 65%),
+      radial-gradient(70% 80% at 10% 95%, hsl(var(--c3)), transparent 60%);
   }
 }
