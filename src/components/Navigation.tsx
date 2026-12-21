@@ -1,15 +1,17 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Mail, Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { sections, scrollToSection } from "@/lib/sections";
+import { COURSES_CLOSE_EVENT } from "@/lib/coursesTransition";
 
 const Navigation = () => {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
   const links = (
     <>
-      <Link to="/courses" className="rect-button" onClick={() => setOpen(false)}>
+      <Link to="/courses" data-courses-button className="rect-button" onClick={() => setOpen(false)}>
         Courses
       </Link>
       {sections.map((section) => (
@@ -38,7 +40,18 @@ const Navigation = () => {
         <div className="flex items-center justify-between gap-4">
           {/* Left - Home, theme, contact form */}
           <div className="flex items-center gap-2">
-            <Link to="/" aria-label="Home" className="rect-button w-10 px-0">
+            <Link
+              to="/"
+              aria-label="Home"
+              className="rect-button w-10 px-0"
+              onClick={(event) => {
+                // On the Courses page, let the page shrink into the Courses button first.
+                if (pathname === "/courses" && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+                  event.preventDefault();
+                  window.dispatchEvent(new Event(COURSES_CLOSE_EVENT));
+                }
+              }}
+            >
               <span className="heading-display text-lg leading-none">M</span>
             </Link>
             <ThemeToggle />

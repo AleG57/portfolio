@@ -52,7 +52,12 @@
     /* Rectangular buttons: darker on hover */
     --button: 0 0% 100%;
     --button-hover: 48 12% 84%;
-    --button-radius: 0.625rem;
+    --button-radius: 0.75rem;
+    /* Glass "bubble" buttons */
+    --button-alpha: 0.28;
+    --button-glass-hover: 0 0% 5% / 0.14;
+    --button-glass-border: 0 0% 100% / 0.7;
+    --button-glass-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.8), 0 4px 16px -6px hsl(0 0% 5% / 0.25);
 
     /* Bright surface and colorful glows (Courses page) */
     --surface: 0 0% 100%;
@@ -120,6 +125,10 @@
 
     --button: 60 3% 25%;
     --button-hover: 60 3% 9%;
+    --button-alpha: 0.3;
+    --button-glass-hover: 0 0% 0% / 0.5;
+    --button-glass-border: 0 0% 100% / 0.16;
+    --button-glass-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.12), 0 4px 16px -6px hsl(0 0% 0% / 0.6);
 
     --surface: 60 3% 11%;
     --glow-strength: 0.32;
@@ -214,14 +223,15 @@
     font-family: 'DM Mono', 'SF Mono', monospace;
     border-radius: var(--button-radius);
     color: hsl(var(--foreground));
-    background: hsl(var(--button) / 0.7);
-    border-color: hsl(var(--foreground) / 0.1);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    background: hsl(var(--button) / var(--button-alpha));
+    border-color: hsl(var(--button-glass-border));
+    box-shadow: var(--button-glass-shadow);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
   }
 
   .rect-button:hover {
-    background: hsl(var(--button-hover));
+    background: hsl(var(--button-glass-hover));
   }
 
   .rect-button:focus-visible {
@@ -243,25 +253,38 @@
     background-repeat: no-repeat;
   }
 
-  /* Course card */
+  /* Course card: a true rectangle that flips in; front and back are separate faces */
   .course-card {
-    @apply flex flex-col shrink-0 snap-start overflow-hidden border transition-all duration-300;
-    border-radius: 1rem;
-    background: hsl(var(--surface));
-    border-color: hsl(var(--foreground) / 0.1);
-    box-shadow: var(--shadow-card);
-  }
-
-  .course-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-card-hover);
+    @apply relative block shrink-0 snap-start;
+    transform-style: preserve-3d;
   }
 
   .course-card:focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 
-  /* Colorful cover: set --c1, --c2 and --c3 to glow tokens */
+  .course-face {
+    @apply flex flex-col h-full overflow-hidden border transition-shadow duration-300;
+    background: hsl(var(--surface));
+    border-color: hsl(var(--foreground) / 0.1);
+    box-shadow: var(--shadow-card);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .course-card:hover .course-face {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .course-back {
+    @apply absolute inset-0 border;
+    border-color: hsl(var(--foreground) / 0.1);
+    transform: rotateY(180deg);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  /* Colorful card back: set --c1, --c2 and --c3 to glow tokens */
   .course-cover {
     background-color: hsl(var(--c1));
     background-image:
